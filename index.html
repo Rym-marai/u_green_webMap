@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U-Green</title>
+    <link rel="icon" type="image/png" href="img/ug.jpg">
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="logo-text">U-Green</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#dashboard" class="nav-link">Dashboard</a></li>
+                <li><a href="#data" class="nav-link">Map Explorer</a></li>
+                <li><a href="#simulator" class="nav-link">Simulator</a></li>
+                <li><a href="#contribute" class="nav-link">Contribute</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+            </ul>
+            <button class="nav-toggle" id="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Urban Green</h1>
+            <p class="hero-subtitle">Discover the green reality of Tunisia — and the future we can build.</p>
+            <a href="#dashboard" class="hero-btn">Explore the Data</a>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section class="section section-light" id="dashboard">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Dashboard</span>
+            </div>
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-value" id="ndvi-moyen">-</div>
+                    <div class="kpi-label">Average NDVI</div>
+                </div>
+                <div class="kpi-card green">
+                    <div class="kpi-value" id="quartier-vert">-</div>
+                    <div class="kpi-label">Greenest District</div>
+                </div>
+                <div class="kpi-card red">
+                    <div class="kpi-value" id="quartier-desert">-</div>
+                    <div class="kpi-label">Least Green District</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-value" id="ecart-ndvi">-</div>
+                    <div class="kpi-label">NDVI Gap (max-min)</div>
+                </div>
+            </div>
+            <div class="charts-grid">
+                <div class="chart-card large">
+                    <h3>NDVI Evolution 2020-2024</h3>
+                    <canvas id="evolution-chart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Distribution by Category</h3>
+                    <canvas id="pie-chart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Explorer Section -->
+    <section class="section section-dark" id="data">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Map Explorer</span>
+            </div>
+            <div class="data-grid">
+            <!-- Interactive Map -->
+            <div class="card map-card" id="map-section">
+                <div class="card-header">
+                    <h3 class="card-title">Interactive Map</h3>
+                    <div class="search-controls">
+                        <select id="search-input" style="padding: 10px 15px; border: 2px solid #1a9850; border-radius: 8px; font-size: 0.95rem; width: 250px; font-family: 'Inter', sans-serif; background: white; cursor: pointer;">
+                            <option value="">-- Select a district --</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="map"></div>
+                <div class="legend" id="legend">
+                    <h3>NDVI</h3>
+                    <div class="legend-items">
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #1a9850;"></span>
+                            <span>Good (≥ 0.15)</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #fee08b;"></span>
+                            <span>Average (0.12-0.15)</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #d73027;"></span>
+                            <span>Low (< 0.12)</span>
+                        </div>
+                    </div>
+                    <div class="legend-info">
+                        <p>Vegetation Index</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comparative Table -->
+            <div class="card table-card" id="data-section">
+                <div class="card-header">
+                    <h3 class="card-title">Comparative Data</h3>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="excellent">Good</button>
+                        <button class="filter-btn" data-filter="moyen">Average</button>
+                        <button class="filter-btn" data-filter="faible">Low</button>
+                        <button id="export-csv" class="btn-export">Export CSV</button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table id="quartiers-table">
+                        <thead>
+                            <tr>
+                                <th onclick="sortTable(0)">Rank</th>
+                                <th onclick="sortTable(1)">District</th>
+                                <th onclick="sortTable(2)">Average NDVI</th>
+                                <th onclick="sortTable(3)">Population</th>
+                                <th onclick="sortTable(4)">m²/capita</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body">
+                            <!-- Généré dynamiquement -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    </section>
+
+    <!-- Simulator Section -->
+    <section class="section section-tools" id="simulator">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Simulator</span>
+            </div>
+
+            <!-- Simulator -->
+            <div class="tool-card" id="simulator">
+                <div class="tool-header">
+                    <h3 class="tool-title">Planting Simulation</h3>
+                    <p class="tool-description">Calculate the environmental impact of new plantations in your district</p>
+                </div>
+            <div class="simulator">
+                <div class="simulator-inputs">
+                    <div class="input-group">
+                        <label for="quartier-select">District</label>
+                        <select id="quartier-select">
+                            <option value="">-- Select a district --</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="arbres-input">Number of trees to plant</label>
+                        <input type="number" id="arbres-input" value="1000" min="0" step="100">
+                    </div>
+                    <button id="simulate-btn" class="btn-primary">Calculate Impact</button>
+                </div>
+                <div class="simulator-results" id="simulator-results">
+                    
+                </div>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- Contribute Section -->
+    <section class="section section-citizen" id="contribute">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Contribute</span>
+            </div>
+
+            <div class="citizen-form-container">
+                <form id="citizen-form" class="citizen-form" method="post"         >
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="citizen-name">Full Name</label>
+                            <input type="text" id="citizen-name" name="name" required placeholder="Your name">
+                        </div>
+                        <div class="form-group">
+                            <label for="citizen-email">Email</label>
+                            <input type="email" id="citizen-email" name="email" required placeholder="your.email@example.com">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="citizen-quartier">District</label>
+                            <select id="citizen-quartier" name="quartier" required>
+                                <option value="">-- Select your district --</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="citizen-rating">Green Spaces Rating</label>
+                            <div class="rating-container">
+                                <input type="radio" id="rating-5" name="rating" value="5" required>
+                                <label for="rating-5" class="star">★</label>
+                                <input type="radio" id="rating-4" name="rating" value="4">
+                                <label for="rating-4" class="star">★</label>
+                                <input type="radio" id="rating-3" name="rating" value="3">
+                                <label for="rating-3" class="star">★</label>
+                                <input type="radio" id="rating-2" name="rating" value="2">
+                                <label for="rating-2" class="star">★</label>
+                                <input type="radio" id="rating-1" name="rating" value="1">
+                                <label for="rating-1" class="star">★</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="citizen-opinion">Your opinion on green spaces in your district</label>
+                        <textarea id="citizen-opinion" name="opinion" rows="4" required placeholder="Describe your experience, problems encountered, what works well..."></textarea>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="citizen-recommendations">Your ecological recommendations</label>
+                        <textarea id="citizen-recommendations" name="recommendations" rows="4" required placeholder="Propose solutions: tree planting, community gardens, improved maintenance..."></textarea>
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="citizen-consent" name="consent" required>
+                        <label for="citizen-consent">I agree that my data will be used as part of this research project</label>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Submit my Contribution</button>
+                </form>
+
+                <div id="form-message" class="form-message" style="display: none;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section section-about" id="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">About</span>
+            </div>
+            
+            <div class="about-content">
+                <div class="project-info-box">
+                    <h3>About This Project</h3>
+                    <p>The <strong>U-Green</strong> is a web platform that helps people explore and understand green spaces across Tunis. It highlights which neighborhoods have more or less greenery, shows how vegetation has changed over time, and allows users to simulate the impact of planting trees. Citizens can share their observations, researchers can access historical data, and city planners can use the insights to create a greener, healthier, and more equitable city for everyone.</p>
+                </div>
+                <div class="about-image">
+                    <img src="img/about.jpg" alt="Urban Green Spaces" class="project-image">
+                    <p class="image-caption">A vision of the Tunisia we aspire to - greener, fairer, and more sustainable.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+        <p>Developed by: <strong>Rym Marai</strong></p>
+        <p><strong>1st Year Ecological Engineering</strong> — Web Mapping Course</p>
+        <p>&copy; 2025 U-Green Platform — All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- Chart.js pour les graphiques -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "nom": "La Marsa",
+        "population": 92987,
+        "delegation": "La Marsa"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [10.15, 36.85],
+            [10.20, 36.85],
+            [10.20, 36.90],
+            [10.15, 36.90],
+            [10.15, 36.85]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nom": "Carthage",
+        "population": 21276,
+        "delegation": "Carthage"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [10.10, 36.80],
+            [10.15, 36.80],
+            [10.15, 36.85],
+            [10.10, 36.85],
+            [10.10, 36.80]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nom": "Le Bardo",
+        "population": 89362,
+        "delegation": "Le Bardo"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [10.20, 36.80],
+            [10.25, 36.80],
+            [10.25, 36.85],
+            [10.20, 36.85],
+            [10.20, 36.80]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nom": "Medina",
+        "population": 114394,
+        "delegation": "Medina"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [10.15, 36.75],
+            [10.20, 36.75],
+            [10.20, 36.80],
+            [10.15, 36.80],
+            [10.15, 36.75]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nom": "Ariana",
+        "population": 114486,
+        "delegation": "Ariana"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [10.25, 36.85],
+            [10.30, 36.85],
+            [10.30, 36.90],
+            [10.25, 36.90],
+            [10.25, 36.85]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nom": "La Goulette",
+        "population": 45711,
+        "delegation": "La Goulette"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [10.28, 36.78],
+            [10.33, 36.78],
+            [10.33, 36.83],
+            [10.28, 36.83],
+            [10.28, 36.78]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nom": "Sidi Bou Said",
+        "population": 5976,
+        "delegation": "Carthage"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [10.32, 36.86],
+            [10.36, 36.86],
+            [10.36, 36.89],
+            [10.32, 36.89],
+            [10.32, 36.86]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nom": "Manouba",
+        "population": 51621,
+        "delegation": "Manouba"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [10.05, 36.80],
+            [10.10, 36.80],
+            [10.10, 36.85],
+            [10.05, 36.85],
+            [10.05, 36.80]
+          ]
+        ]
+      }
+    }
+  ]
+}
